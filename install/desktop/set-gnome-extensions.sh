@@ -9,17 +9,22 @@ gnome-extensions disable ubuntu-appindicators@ubuntu.com
 gnome-extensions disable ubuntu-dock@ubuntu.com
 gnome-extensions disable ding@rastersoft.com
 
-# Pause to assure user is ready to accept confirmations
-gum confirm "To install Gnome extensions, you need to accept some confirmations. Ready?"
+GEXT_OPTIONS=
+if [[ "$OMAKUB_ACCEPT_INSTALL_GNOME_EXTENSIONS" == "1" ]]; then
+  GEXT_OPTIONS="$GEXT_OPTIONS --filesystem" # no dialog confirmations
+else
+  # Pause to assure user is ready to accept confirmations
+  gum confirm "To install Gnome extensions, you need to accept some confirmations. Ready?"
+fi
 
 # Install new extensions
-gext install tactile@lundal.io
-gext install just-perfection-desktop@just-perfection
-gext install blur-my-shell@aunetx
-gext install space-bar@luchrioh
-gext install undecorate@sun.wxg@gmail.com
-gext install tophat@fflewddur.github.io
-gext install AlphabeticalAppGrid@stuarthayhurst
+gext $GEXT_OPTIONS install tactile@lundal.io
+gext $GEXT_OPTIONS install just-perfection-desktop@just-perfection
+gext $GEXT_OPTIONS install blur-my-shell@aunetx
+gext $GEXT_OPTIONS install space-bar@luchrioh
+gext $GEXT_OPTIONS install undecorate@sun.wxg@gmail.com
+gext $GEXT_OPTIONS install tophat@fflewddur.github.io
+gext $GEXT_OPTIONS install AlphabeticalAppGrid@stuarthayhurst
 
 # Compile gsettings schemas in order to be able to set them
 sudo cp ~/.local/share/gnome-shell/extensions/tactile@lundal.io/schemas/org.gnome.shell.extensions.tactile.gschema.xml /usr/share/glib-2.0/schemas/
